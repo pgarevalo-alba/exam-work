@@ -12,11 +12,11 @@ Funciona de dos formas:
 
 - **Flujo directo sin distracciones ni temporizador:** Curso → Asignatura → Selección directa de temario → Configuración → Examen.
 - **Currículo completo de 1º a 4º ESO (Comunidad de Madrid):** asignaturas obligatorias académicas (sin Música, Educación Física ni Plástica) y con **Geografía** e **Historia** separadas.
-- **Banco completo de 2.700 preguntas (100 preguntas diferentes por asignatura):**
-  - **1º ESO (6 asignaturas · 600 preguntas):** Lengua Castellana y Literatura, Matemáticas, Geografía, Historia, Biología y Geología e Inglés.
-  - **2º ESO (8 asignaturas · 800 preguntas):** Lengua Castellana y Literatura, Matemáticas, Geografía, Historia, Física y Química, Inglés, Tecnología y Digitalización y Educación en Valores Cívicos y Éticos.
-  - **3º ESO (8 asignaturas · 800 preguntas):** Lengua Castellana y Literatura, Matemáticas, Geografía, Historia, Biología y Geología, Física y Química, Inglés y Tecnología y Digitalización.
-  - **4º ESO (5 asignaturas · 500 preguntas):** Lengua Castellana y Literatura, Matemáticas A/B, Geografía, Historia e Inglés.
+- **Banco completo de 16.700 preguntas (100 preguntas diferentes por cada tema — 70 tipo test + 30 respuesta corta):**
+  - **1º ESO (6 asignaturas · 47 temas · 4.700 preguntas):** Lengua Castellana y Literatura (900), Matemáticas (900), Geografía (500), Historia (600), Biología y Geología (900) e Inglés (900).
+  - **2º ESO (8 asignaturas · 46 temas · 4.600 preguntas):** Lengua Castellana y Literatura (600), Matemáticas (600), Geografía (500), Historia (600), Física y Química (600), Inglés (600), Tecnología y Digitalización (600) y Educación en Valores Cívicos y Éticos (500).
+  - **3º ESO (8 asignaturas · 45 temas · 4.500 preguntas):** Lengua Castellana y Literatura (600), Matemáticas (600), Geografía (500), Historia (500), Biología y Geología (600), Física y Química (600), Inglés (600) y Tecnología y Digitalización (500).
+  - **4º ESO (5 asignaturas · 29 temas · 2.900 preguntas):** Lengua Castellana y Literatura (600), Matemáticas A/B (600), Geografía (500), Historia (600) e Inglés (600).
 - **Corrección inteligente y flexible:** combina **tipo test (A–D)** y **respuesta corta**; en las respuestas cortas ignora mayúsculas/minúsculas, espacios sobrantes y tildes (normalización Unicode `NFD`).
 - **Resultados detallados:** nota sobre 10, desglose pregunta a pregunta con explicación y botón para **Repasar solo los fallos**.
 - **Historial local (`localStorage`):** guarda automáticamente fecha, curso, asignatura, temas, tipo de examen, nota sobre 10 y aciertos/total, con nota media y opción de borrar el historial.
@@ -40,10 +40,10 @@ exam-work/
 ├── README.md               # Esta documentación
 └── data/
     ├── curriculum.js       # Cursos, asignaturas y temarios oficiales (Comunidad de Madrid)
-    ├── questions_1eso.js   # Banco de 1º ESO (600 preguntas)
-    ├── questions_2eso.js   # Banco de 2º ESO (800 preguntas)
-    ├── questions_3eso.js   # Banco de 3º ESO (800 preguntas)
-    └── questions_4eso.js   # Banco de 4º ESO (500 preguntas)
+    ├── questions_1eso.js   # Banco de 1º ESO (47 temas · 4.700 preguntas)
+    ├── questions_2eso.js   # Banco de 2º ESO (46 temas · 4.600 preguntas)
+    ├── questions_3eso.js   # Banco de 3º ESO (45 temas · 4.500 preguntas)
+    └── questions_4eso.js   # Banco de 4º ESO (29 temas · 2.900 preguntas)
 ```
 
 ---
@@ -99,7 +99,7 @@ Abre el archivo del curso correspondiente y añade un nuevo objeto dentro de `wi
 }
 ```
 
-Si modificas los archivos de `data/` tras publicar en GitHub Pages, sube la versión de `CACHE_NAME` en `sw.js` (por ejemplo, de `"exam-work-v4"` a `"exam-work-v5"`) para que los navegadores actualicen la caché offline automáticamente.
+Si modificas los archivos de `data/` tras publicar en GitHub Pages, sube la versión de `CACHE_NAME` en `sw.js` (por ejemplo, de `"exam-work-v5"` a `"exam-work-v6"`) para que los navegadores actualicen la caché offline automáticamente.
 
 ---
 

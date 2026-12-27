@@ -12,7 +12,7 @@ window.EXAM_WORK_CURRICULUM = {
       name: "1º ESO",
       shortName: "1º ESO",
       subtitle: "Primer curso de Secundaria",
-      description: "6 asignaturas con 100 preguntas diferentes en cada materia (600 preguntas).",
+      description: "6 asignaturas · 47 temas con 100 preguntas diferentes en cada tema (4.700 preguntas).",
       subjects: [
         {
           id: "lengua",
@@ -122,7 +122,7 @@ window.EXAM_WORK_CURRICULUM = {
       name: "2º ESO",
       shortName: "2º ESO",
       subtitle: "Segundo curso de Secundaria",
-      description: "8 asignaturas con 100 preguntas diferentes en cada materia (800 preguntas).",
+      description: "8 asignaturas · 46 temas con 100 preguntas diferentes en cada tema (4.600 preguntas).",
       subjects: [
         {
           id: "lengua",
@@ -249,7 +249,7 @@ window.EXAM_WORK_CURRICULUM = {
       name: "3º ESO",
       shortName: "3º ESO",
       subtitle: "Tercer curso de Secundaria",
-      description: "8 asignaturas con 100 preguntas diferentes en cada materia (800 preguntas).",
+      description: "8 asignaturas · 45 temas con 100 preguntas diferentes en cada tema (4.500 preguntas).",
       subjects: [
         {
           id: "lengua",
@@ -375,7 +375,7 @@ window.EXAM_WORK_CURRICULUM = {
       name: "4º ESO",
       shortName: "4º ESO",
       subtitle: "Cuarto curso de Secundaria",
-      description: "5 asignaturas obligatorias con 100 preguntas diferentes en cada materia (500 preguntas).",
+      description: "5 asignaturas obligatorias · 29 temas con 100 preguntas diferentes en cada tema (2.900 preguntas).",
       subjects: [
         {
           id: "lengua",

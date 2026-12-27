@@ -2,7 +2,7 @@
  * EXAM-WORK · Service Worker (estrategia Cache First)
  * Usa exclusivamente rutas relativas (./) para funcionar en subdirectorios de GitHub Pages.
  */
-const CACHE_NAME = "exam-work-v4";
+const CACHE_NAME = "exam-work-v5";
 
 const PRECACHE_ASSETS = [
   "./",

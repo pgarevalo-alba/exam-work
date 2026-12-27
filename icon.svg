@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="512" height="512" role="img" aria-label="EXAM-WORK">
+  <defs>
+    <linearGradient id="ew-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e3a8a"/>
+    </linearGradient>
+    <linearGradient id="ew-paper" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f1f5f9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Rounded app tile -->
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#ew-bg)"/>
+
+  <!-- Centered minimalist exam sheet (x=23..105, center=64) with folded top-right corner -->
+  <path d="M 31 18 H 87 L 105 36 V 102 C 105 106.4 101.4 110 97 110 H 31 C 26.6 110 23 106.4 23 102 V 26 C 23 21.6 26.6 18 31 18 Z"
+        fill="url(#ew-paper)" stroke="#dbeafe" stroke-width="1.5"/>
+  <path d="M 87 18 V 30 C 87 33.3 89.7 36 93 36 H 105 Z" fill="#cbd5e1"/>
+
+  <!-- Subtle exam header, test checkboxes and text lines in background -->
+  <g stroke="#cbd5e1" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Top exam header line -->
+    <line x1="33" y1="29" x2="71" y2="29" stroke="#94a3b8" stroke-width="2.6"/>
+
+    <!-- Row 1 (visible above EW): checked box + line -->
+    <rect x="33" y="38.5" width="7.5" height="7.5" rx="1.8" stroke="#94a3b8"/>
+    <path d="M 34.8 42.3 L 36.4 44 L 39 40.3" stroke="#3b82f6" stroke-width="1.8"/>
+    <line x1="46" y1="42.3" x2="93" y2="42.3"/>
+
+    <!-- Row 2 (behind EW): checkbox + line -->
+    <rect x="33" y="53.5" width="7.5" height="7.5" rx="1.8"/>
+    <line x1="46" y1="57.3" x2="90" y2="57.3"/>
+
+    <!-- Row 3 (behind EW): checkbox + line -->
+    <rect x="33" y="68.5" width="7.5" height="7.5" rx="1.8"/>
+    <line x1="46" y1="72.3" x2="94" y2="72.3"/>
+
+    <!-- Row 4 (visible below EW): checked box + line -->
+    <rect x="33" y="87" width="7.5" height="7.5" rx="1.8" stroke="#94a3b8"/>
+    <path d="M 34.8 90.8 L 36.4 92.5 L 39 88.8" stroke="#3b82f6" stroke-width="1.8"/>
+    <line x1="46" y1="90.8" x2="84" y2="90.8"/>
+
+    <!-- Subtle score rule at bottom right -->
+    <line x1="72" y1="101.5" x2="94" y2="101.5" stroke="#cbd5e1" stroke-width="2"/>
+  </g>
+
+  <!-- Subtle white halo behind EW initials -->
+  <g fill="none" stroke="#ffffff" stroke-width="12.5" stroke-linecap="round" stroke-linejoin="round" opacity="0.94">
+    <path d="M 52 53 H 37 V 81 H 52 M 37 67 H 49.5"/>
+    <path d="M 61 53 L 67 81 L 76 60.5 L 85 81 L 91 53"/>
+  </g>
+
+  <!-- Prominent foreground EW initials (centered cleanly at x=64, y=67) -->
+  <g fill="none" stroke="#1d4ed8" stroke-width="6.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M 52 53 H 37 V 81 H 52 M 37 67 H 49.5"/>
+    <path d="M 61 53 L 67 81 L 76 60.5 L 85 81 L 91 53"/>
+  </g>
+</svg>

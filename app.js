@@ -12,12 +12,32 @@
   };
 
   const LETTERS = ["A", "B", "C", "D"];
-  const QUESTION_COUNTS = [5, 10, 15, 20, 50, "all"];
+  const QUESTION_COUNTS = [5, 10, 15, 20, 50, 100, "all"];
 
   const CURRICULUM = window.EXAM_WORK_CURRICULUM || { courses: [] };
   const ALL_QUESTIONS = Array.isArray(window.EXAM_WORK_QUESTIONS)
     ? window.EXAM_WORK_QUESTIONS
     : [];
+
+  // Índices precalculados para consultas O(1) sobre todo el banco de preguntas
+  const QUESTIONS_BY_COURSE = new Map();
+  const QUESTIONS_BY_SUBJECT = new Map();
+  const QUESTIONS_BY_TOPIC = new Map();
+
+  ALL_QUESTIONS.forEach((q) => {
+    const cKey = q.courseId;
+    const sKey = `${q.courseId}|${q.subjectId}`;
+    const tKey = `${q.courseId}|${q.subjectId}|${q.topicId}`;
+
+    if (!QUESTIONS_BY_COURSE.has(cKey)) QUESTIONS_BY_COURSE.set(cKey, []);
+    QUESTIONS_BY_COURSE.get(cKey).push(q);
+
+    if (!QUESTIONS_BY_SUBJECT.has(sKey)) QUESTIONS_BY_SUBJECT.set(sKey, []);
+    QUESTIONS_BY_SUBJECT.get(sKey).push(q);
+
+    if (!QUESTIONS_BY_TOPIC.has(tKey)) QUESTIONS_BY_TOPIC.set(tKey, []);
+    QUESTIONS_BY_TOPIC.get(tKey).push(q);
+  });
 
   // Iconos SVG inline por asignatura (sin dependencias externas ni emojis)
   const SUBJECT_ICONS = {
@@ -105,6 +125,7 @@
   function normalizeAnswer(raw) {
     return String(raw ?? "")
       .trim()
+      .replace(/[\u2212\u2013\u2014]/g, "-")
       .replace(/\s+/g, " ")
       .toLowerCase()
       .normalize("NFD")
@@ -112,6 +133,12 @@
       .replace(/\s*=\s*/g, "=")
       .replace(/\.+$/, "")
       .trim();
+  }
+
+  function formatInt(n) {
+    const num = Math.round(Number(n));
+    if (!Number.isFinite(num)) return String(n);
+    return String(num).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
   }
 
   function normalizeNumericForm(norm) {
@@ -198,29 +225,22 @@
   }
 
   function countQuestionsForCourse(courseId) {
-    return ALL_QUESTIONS.filter((q) => q.courseId === courseId).length;
+    const list = QUESTIONS_BY_COURSE.get(courseId);
+    return list ? list.length : 0;
   }
 
   function getQuestionsForSubject(courseId, subjectId) {
-    return ALL_QUESTIONS.filter(
-      (q) => q.courseId === courseId && q.subjectId === subjectId
-    );
+    return QUESTIONS_BY_SUBJECT.get(`${courseId}|${subjectId}`) || [];
   }
 
   function getQuestionsForTopic(courseId, subjectId, topicId) {
-    return ALL_QUESTIONS.filter(
-      (q) =>
-        q.courseId === courseId &&
-        q.subjectId === subjectId &&
-        q.topicId === topicId
-    );
+    return QUESTIONS_BY_TOPIC.get(`${courseId}|${subjectId}|${topicId}`) || [];
   }
 
   function getFilteredPool(overrideType) {
     const type = overrideType || state.examType;
-    return ALL_QUESTIONS.filter((q) => {
-      if (q.courseId !== state.selectedCourseId) return false;
-      if (q.subjectId !== state.selectedSubjectId) return false;
+    const subjectQs = getQuestionsForSubject(state.selectedCourseId, state.selectedSubjectId);
+    return subjectQs.filter((q) => {
       if (!state.selectedTopicIds.has(q.topicId)) return false;
       if (type === "mixed") return true;
       return q.type === type;
@@ -804,7 +824,7 @@
         const qCount = countQuestionsForCourse(course.id);
         const hasQuestions = qCount > 0;
         const badgeHtml = hasQuestions
-          ? `<span class="badge badge-success">${qCount} preguntas listas</span>`
+          ? `<span class="badge badge-success">${formatInt(qCount)} preguntas listas</span>`
           : `<span class="badge badge-warning">En construcción</span>`;
 
         return `
@@ -861,7 +881,7 @@
           </p>
           <div class="hero-badges">
             <span class="badge badge-primary">${escapeHtml(CURRICULUM.region)} · ${escapeHtml(CURRICULUM.framework)}</span>
-            <span class="badge">${totalQuestions} preguntas cargadas</span>
+            <span class="badge">${formatInt(totalQuestions)} preguntas cargadas</span>
             <span class="badge">Sin temporizador</span>
           </div>
         </div>
@@ -892,7 +912,7 @@
         const iconSvg = SUBJECT_ICONS[subject.icon] || SUBJECT_ICONS.book;
         const statusBadge =
           qCount > 0
-            ? `<span class="badge badge-success">${qCount} preguntas</span>`
+            ? `<span class="badge badge-success">${formatInt(qCount)} preguntas</span>`
             : `<span class="badge badge-warning">En construcción</span>`;
 
         return `
@@ -1010,7 +1030,7 @@
           <div>
             <strong>${state.selectedTopicIds.size} de ${topics.length}</strong> temas marcados
             <span class="badge ${selectedQuestionsCount > 0 ? "badge-success" : "badge-warning"}" style="margin-left:8px;">
-              ${selectedQuestionsCount} preguntas seleccionadas
+              ${formatInt(selectedQuestionsCount)} preguntas seleccionadas
             </span>
           </div>
           <button type="button" id="toggle-all-topics-btn" class="btn btn-secondary btn-sm">
@@ -1084,7 +1104,7 @@
       .join("");
 
     const countHtml = QUESTION_COUNTS.map((val) => {
-      const label = val === "all" ? `Todas (${activePool.length})` : String(val);
+      const label = val === "all" ? `Todas (${formatInt(activePool.length)})` : String(val);
       const isActive = state.questionCount === val;
       return `
         <button type="button" class="count-pill-btn ${isActive ? "active" : ""}" data-question-count="${val}">
